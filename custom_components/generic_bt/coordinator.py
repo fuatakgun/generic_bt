@@ -7,7 +7,7 @@ import logging
 
 from homeassistant.components import bluetooth
 from homeassistant.components.bluetooth.active_update_coordinator import ActiveBluetoothDataUpdateCoordinator
-from homeassistant.core import CoreState, HomeAssistant, callback
+from homeassistant.core import HomeAssistant, callback
 from bleak.backends.device import BLEDevice
 
 from .generic_bt_api.device import GenericBTDevice
@@ -30,18 +30,12 @@ class GenericBTCoordinator(ActiveBluetoothDataUpdateCoordinator[None]):
 
     @callback
     def _needs_poll(self, service_info: bluetooth.BluetoothServiceInfoBleak, seconds_since_last_poll: float | None) -> bool:
-        # Only poll if hass is running, we need to poll,
-        # and we actually have a way to connect to the device
+        """Never poll: a generic device exposes no known state characteristic.
+
+        Connecting on a timer would also keep the device from advertising, so
+        the integration only connects when a service call asks it to.
+        """
         return False
-        return (
-            self.hass.state == CoreState.running
-            and self.device.poll_needed(seconds_since_last_poll)
-            and bool(
-                bluetooth.async_ble_device_from_address(
-                    self.hass, service_info.device.address, connectable=True
-                )
-            )
-        )
 
     async def _async_update(self, service_info: bluetooth.BluetoothServiceInfoBleak) -> None:
         """Poll the device."""
@@ -57,6 +51,9 @@ class GenericBTCoordinator(ActiveBluetoothDataUpdateCoordinator[None]):
     def _async_handle_bluetooth_event(self, service_info: bluetooth.BluetoothServiceInfoBleak, change: bluetooth.BluetoothChange) -> None:
         """Handle a Bluetooth event."""
         self.ble_device = service_info.device
+        # Keep the device pointed at the newest advertisement so the next
+        # connect goes out through the proxy that hears it best.
+        self.device.set_ble_device(service_info.device)
         _LOGGER.debug(f"{DOMAIN} - _async_handle_bluetooth_event - {service_info} - {self.ble_device}")
         self._ready_event.set()
 

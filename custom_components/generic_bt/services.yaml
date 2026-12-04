@@ -1,6 +1,6 @@
 write_gatt:
   name: Write Data into Target UUID
-  description: Write Data into Target UUID
+  description: Write hex bytes into a characteristic of the device.
   target:
     entity:
       domain: binary_sensor
@@ -8,19 +8,27 @@ write_gatt:
   fields:
     target_uuid:
       name: Target UUID
-      description: Target UUID
+      description: Characteristic UUID, short (ffe1) or full (0000ffe1-0000-1000-8000-00805f9b34fb).
       required: true
+      example: 0000ffe1-0000-1000-8000-00805f9b34fb
       selector:
         text:
     data:
       name: Data
-      description: Data
+      description: Payload as hex. Spaces, colons and dashes are ignored.
       required: true
+      example: 7e0704ff00010201ef
       selector:
         text:
+    response:
+      name: Write with response
+      description: Leave empty to use the write type the characteristic supports.
+      required: false
+      selector:
+        boolean:
 read_gatt:
   name: Read Data from Target UUID
-  description: Read Data from Target UUID
+  description: Read a characteristic and return its value.
   target:
     entity:
       domain: binary_sensor
@@ -28,7 +36,22 @@ read_gatt:
   fields:
     target_uuid:
       name: Target UUID
-      description: Target UUID
+      description: Characteristic UUID, short (2a00) or full (00002a00-0000-1000-8000-00805f9b34fb).
       required: true
+      example: 00002a00-0000-1000-8000-00805f9b34fb
       selector:
         text:
+discover_services:
+  name: Discover Services
+  description: Return every service and characteristic the device exposes, with its handle and properties.
+  target:
+    entity:
+      domain: binary_sensor
+      integration: generic_bt
+disconnect:
+  name: Disconnect
+  description: Drop the Bluetooth link now, without waiting for the idle delay, so the device can advertise again.
+  target:
+    entity:
+      domain: binary_sensor
+      integration: generic_bt
