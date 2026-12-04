@@ -6,7 +6,8 @@
   "dependencies": ["bluetooth_adapters"],
   "iot_class": "local_push",
   "integration_type": "hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "requirements": ["bleak-retry-connector>=3.5.0", "bluetooth-data-tools>=1.0.0"],
   "documentation": "https://github.com/fuatakgun/generic_bt",
   "issue_tracker": "https://github.com/fuatakgun/generic_bt/issues"
 }

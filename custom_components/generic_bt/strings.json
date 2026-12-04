@@ -1,0 +1,34 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Generic Bluetooth",
+        "description": "Pick the Bluetooth device you want to send GATT commands to.",
+        "data": {
+          "address": "Device"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the device. Move it closer to an adapter or proxy, make sure nothing else holds the link, and try again.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This device is already configured",
+      "no_devices_found": "No Bluetooth devices found"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Generic Bluetooth options",
+        "data": {
+          "disconnect_delay": "Disconnect after idle seconds (0 keeps the link open)"
+        },
+        "data_description": {
+          "disconnect_delay": "Many devices stop advertising while a client is connected. Dropping the link makes them visible again."
+        }
+      }
+    }
+  }
+}
